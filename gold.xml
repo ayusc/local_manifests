@@ -8,6 +8,8 @@
   <project name="android_vendor_xiaomi_gold" path="vendor/xiaomi/gold" remote="ayusc" revision="lineage-24.0" clone-depth="1" />
   <project name="android_kernel_xiaomi_gold" path="device/xiaomi/gold-kernel" remote="Star-caorui" revision="refs/tags/kernel-2026111201" clone-depth="1" />
 
+  <project name="android_vendor_lineage-priv_keys" path="vendor/lineage-priv/keys" remote="ayusc" revision="lineage-24.0" />
+
   <project name="android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="lineage" />
   <project name="android_hardware_mediatek" path="hardware/mediatek" remote="lineage" />
   <project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="lineage" />
