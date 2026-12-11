@@ -11,28 +11,37 @@ Releases, and what works on them, are in [risingos-gold](https://github.com/ayus
 | `device/xiaomi/gold` | the [device tree](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen) |
 | `vendor/xiaomi/gold` | the [proprietary files](https://github.com/ayusc/android_vendor_xiaomi_gold/tree/seventeen) |
 | `device/xiaomi/gold-kernel` | the kernel, prebuilt: the `release` branch of [android_kernel_xiaomi_gold](https://github.com/Star-caorui/android_kernel_xiaomi_gold/tree/release) (always tracks the latest release tag) |
+| `vendor/lineage-priv/keys` | maintainer signing keys (private repository; generate your own with `gk` or drop this entry if building independently) |
 | `device/mediatek/sepolicy_vndr`, `hardware/mediatek`, `hardware/xiaomi` | LineageOS |
 
 ## Patches
 
-`gold.xml` replaces none of LineageOS's projects. The build changes a few of them with the device tree's [platform patches](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen#platform-patches), which `device/xiaomi/gold/patches/apply.sh lineage` commits after every `repo sync`, as below.
+`gold.xml` replaces none of RisingOS's core projects. The build adjusts a few synced projects using the device tree's [platform patches](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen#platform-patches), which `device/xiaomi/gold/patches/apply.sh lineage` applies after every `repo sync`.
 
 ## Building
 
-You need `repo` and `git-lfs`, plus the usual [LineageOS build dependencies](https://wiki.lineageos.org/devices/).
+You need `repo` and `git-lfs`, plus the usual [Android / LineageOS build dependencies](https://wiki.lineageos.org/devices/).
 
 ```sh
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+# Initialize RisingOS Revived (seventeen) source tree
+repo init -u https://github.com/RisingOS-Revived/android -b seventeen --git-lfs
+
+# Add local manifests
 git clone -b seventeen https://github.com/ayusc/local_manifests .repo/local_manifests
-repo sync -c
+
+# Sync sources
+repo sync -c --no-clone-bundle --optimized-fetch --prune --force-sync -j$(nproc --all)
+
+# Apply required platform patches
 device/xiaomi/gold/patches/apply.sh lineage
 
+# Set up build environment and build recovery OTA zip
 source build/envsetup.sh
-breakfast gold userdebug
-m bacon
+riseup gold userdebug
+rise b
 ```
 
-The output is in `out/target/product/gold/`.
+To build a fastboot update package instead, run `rise fb` after `riseup gold userdebug` (or `rise sb` for a signed OTA package). The output is in `out/target/product/gold/`.
 
 ## The kernel
 
