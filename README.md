@@ -1,6 +1,6 @@
-# local_manifests
+# Redmi Note 13 5G/13R Pro/POCO X6 Neo 5G (gold/iron) Local Manifest
 
-The local manifest for building RisingOS Revived (Android 17) for the Redmi Note 13 5G (`gold`), and how to build it.
+Local manifest for building RisingOS Revived (Android 17) for the Redmi Note 13 5G/13R Pro/POCO X6 Neo 5G (`gold`/`iron`), and how to build it.
 
 Releases, and what works on them, are in [risingos-gold](https://github.com/ayusc/risingos-gold).
 
