@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="ayusc" fetch="https://github.com/ayusc" />
+  <remote name="Star-caorui" fetch="https://github.com/Star-caorui" />
+  <remote name="lineage" fetch="https://github.com/LineageOS" revision="lineage-24.0" />
+
+  <project name="android_device_xiaomi_gold" path="device/xiaomi/gold" remote="ayusc" revision="seventeen" />
+  <project name="android_vendor_xiaomi_gold" path="vendor/xiaomi/gold" remote="ayusc" revision="seventeen" clone-depth="1" />
+  <project name="android_kernel_xiaomi_gold" path="device/xiaomi/gold-kernel" remote="Star-caorui" revision="release" clone-depth="1" />
+
+  <project name="android_vendor_lineage-priv_keys" path="vendor/lineage-priv/keys" remote="ayusc" revision="seventeen" />
+
+  <project name="android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="lineage" />
+  <project name="android_hardware_mediatek" path="hardware/mediatek" remote="lineage" />
+  <project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="lineage" />
+</manifest>
