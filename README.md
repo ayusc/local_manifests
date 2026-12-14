@@ -11,7 +11,6 @@ Releases, and what works on them, are in [risingos-gold](https://github.com/ayus
 | `device/xiaomi/gold` | the [device tree](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen) |
 | `vendor/xiaomi/gold` | the [proprietary files](https://github.com/ayusc/android_vendor_xiaomi_gold/tree/seventeen) |
 | `device/xiaomi/gold-kernel` | the kernel, prebuilt: the `release` branch of [android_kernel_xiaomi_gold](https://github.com/Star-caorui/android_kernel_xiaomi_gold/tree/release) (always tracks the latest release tag) |
-| `vendor/lineage-priv/keys` | maintainer signing keys (private repository; generate your own with `gk` or drop this entry if building independently) |
 | `device/mediatek/sepolicy_vndr`, `hardware/mediatek`, `hardware/xiaomi` | LineageOS |
 
 ## Patches
@@ -35,10 +34,19 @@ repo sync -c --no-clone-bundle --optimized-fetch --prune --force-sync -j$(nproc 
 # Apply required platform patches
 device/xiaomi/gold/patches/apply.sh lineage
 
-# Set up build environment and build recovery OTA zip
+# Set up build environment
 source build/envsetup.sh
+
+# Clone private signing keys (or generate your own with `gk -s`)
+git clone -b seventeen https://github.com/ayusc/android_vendor_lineage-priv_keys vendor/lineage-priv/keys
+
+# Build recovery rom
 riseup gold userdebug
 rise b
+
+# Build fastboot rom
+riseup gold userdebug
+rise fb
 ```
 
 To build a fastboot update package instead, run `rise fb` after `riseup gold userdebug` (or `rise sb` for a signed OTA package). The output is in `out/target/product/gold/`.
