@@ -41,11 +41,11 @@ source build/envsetup.sh
 git clone -b seventeen https://github.com/ayusc/android_vendor_lineage-priv_keys vendor/lineage-priv/keys
 
 # Build recovery rom
-riseup gold userdebug
+riseup gold user
 rise b
 
 # Build fastboot rom
-riseup gold userdebug
+riseup gold user
 rise fb
 ```
 
