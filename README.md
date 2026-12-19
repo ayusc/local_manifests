@@ -2,20 +2,20 @@
 
 Local manifest for building RisingOS Revived (Android 17) for the Redmi Note 13 5G/13R Pro/POCO X6 Neo 5G (`gold`/`iron`), and how to build it.
 
-Releases, and what works on them, are in [risingos-gold](https://github.com/ayusc/risingos-gold).
+Releases, and what works on them, are in [risingos-gold](https://github.com/xiaomi-gold-iron/risingos-gold).
 
 ## What gold.xml adds
 
 | Path | Repository |
 | --- | --- |
-| `device/xiaomi/gold` | the [device tree](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen) |
-| `vendor/xiaomi/gold` | the [proprietary files](https://github.com/ayusc/android_vendor_xiaomi_gold/tree/seventeen) |
+| `device/xiaomi/gold` | the [device tree](https://github.com/xiaomi-gold-iron/android_device_xiaomi_gold/tree/seventeen) |
+| `vendor/xiaomi/gold` | the [proprietary files](https://github.com/xiaomi-gold-iron/android_vendor_xiaomi_gold/tree/seventeen) |
 | `device/xiaomi/gold-kernel` | the kernel, prebuilt: the `release` branch of [android_kernel_xiaomi_gold](https://github.com/Star-caorui/android_kernel_xiaomi_gold/tree/release) (always tracks the latest release tag) |
 | `device/mediatek/sepolicy_vndr`, `hardware/mediatek`, `hardware/xiaomi` | LineageOS |
 
 ## Patches
 
-`gold.xml` replaces none of RisingOS's core projects. The build adjusts a few synced projects using the device tree's [platform patches](https://github.com/ayusc/android_device_xiaomi_gold/tree/seventeen#platform-patches), which `device/xiaomi/gold/patches/apply.sh lineage` applies after every `repo sync`.
+`gold.xml` replaces none of RisingOS's core projects. The build adjusts a few synced projects using the device tree's [platform patches](https://github.com/xiaomi-gold-iron/android_device_xiaomi_gold/tree/seventeen#platform-patches), which `device/xiaomi/gold/patches/apply.sh lineage` applies after every `repo sync`.
 
 ## Building
 
@@ -26,7 +26,7 @@ You need `repo` and `git-lfs`, plus the usual [Android / LineageOS build depende
 repo init -u https://github.com/RisingOS-Revived/android -b seventeen --git-lfs
 
 # Add local manifests
-git clone -b seventeen https://github.com/ayusc/local_manifests .repo/local_manifests
+git clone -b seventeen https://github.com/xiaomi-gold-iron/local_manifests .repo/local_manifests
 
 # Sync sources
 repo sync -c --no-clone-bundle --optimized-fetch --prune --force-sync -j$(nproc --all)
@@ -61,4 +61,4 @@ and point the device tree's `TARGET_KERNEL_DIR` at its output.
 
 ## Where the kernel and the proprietary files come from
 
-The kernel image, its certified boot image and the GKI modules are Google's builds. The vendor modules, the device tree blob and its overlay are built from source; [`verify/`](https://github.com/Star-caorui/android_kernel_xiaomi_gold/tree/OS3.0.5.0.VNQMIXM/verify) on android_kernel_xiaomi_gold's `OS3.0.5.0.VNQMIXM` branch shows they give stock's modules, DTB and DTBO. The proprietary files are from Xiaomi's stock package; which one, how to check the files against it and how to make them yourself is in the README of [android_vendor_xiaomi_gold](https://github.com/ayusc/android_vendor_xiaomi_gold/tree/seventeen#readme).
+The kernel image, its certified boot image and the GKI modules are Google's builds. The vendor modules, the device tree blob and its overlay are built from source; [`verify/`](https://github.com/Star-caorui/android_kernel_xiaomi_gold/tree/OS3.0.5.0.VNQMIXM/verify) on android_kernel_xiaomi_gold's `OS3.0.5.0.VNQMIXM` branch shows they give stock's modules, DTB and DTBO. The proprietary files are from Xiaomi's stock package; which one, how to check the files against it and how to make them yourself is in the README of [android_vendor_xiaomi_gold](https://github.com/xiaomi-gold-iron/android_vendor_xiaomi_gold/tree/seventeen#readme).
